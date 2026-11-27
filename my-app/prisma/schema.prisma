@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -10,4 +5,129 @@ generator client {
 
 datasource db {
   provider = "mysql"
+}
+
+enum UserRole {
+  CUSTOMER
+  SUPPORT_STAFF
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum TicketCategory {
+  SOFTWARE
+  HARDWARE
+  BILLING
+  TECHNICAL_SUPPORT
+  OTHERS
+}
+
+enum ActivityType {
+  CREATED
+  ASSIGNED
+  REASSIGNED
+  STATUS_CHANGED
+  PRIORITY_CHANGED
+  COMMENT_ADDED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Char(36)
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  createdTickets      Ticket[]           @relation("TicketCreator")
+  assignedTickets     Ticket[]           @relation("TicketAssignee")
+  comments            TicketComment[]
+  activities          TicketActivity[]
+  assignmentsMade     TicketAssignment[] @relation("AssignedBy")
+  assignmentsReceived TicketAssignment[] @relation("AssignedTo")
+}
+
+model Ticket {
+  id           String         @id @default(uuid()) @db.Char(36)
+  ticketNumber String         @unique
+  subject      String
+  description  String         @db.Text
+  category     TicketCategory
+  priority     TicketPriority
+  status       TicketStatus   @default(OPEN)
+
+  createdById  String  @db.Char(36)
+  assignedToId String? @db.Char(36)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy  User  @relation("TicketCreator", fields: [createdById], references: [id])
+  assignedTo User? @relation("TicketAssignee", fields: [assignedToId], references: [id])
+
+  comments    TicketComment[]
+  activities  TicketActivity[]
+  assignments TicketAssignment[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([category])
+  @@index([createdAt])
+  @@index([createdById])
+  @@index([assignedToId])
+}
+
+model TicketComment {
+  id        String   @id @default(uuid()) @db.Char(36)
+  message   String   @db.Text
+  ticketId  String   @db.Char(36)
+  authorId  String   @db.Char(36)
+  createdAt DateTime @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  author User   @relation(fields: [authorId], references: [id])
+
+  @@index([ticketId])
+}
+
+model TicketActivity {
+  id        String       @id @default(uuid()) @db.Char(36)
+  type      ActivityType
+  oldValue  String?
+  newValue  String?
+  ticketId  String       @db.Char(36)
+  actorId   String       @db.Char(36)
+  createdAt DateTime     @default(now())
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
+  actor  User   @relation(fields: [actorId], references: [id])
+
+  @@index([ticketId, createdAt])
+}
+
+model TicketAssignment {
+  id           String   @id @default(uuid()) @db.Char(36)
+  ticketId     String   @db.Char(36)
+  assignedById String   @db.Char(36)
+  assignedToId String   @db.Char(36)
+  assignedAt   DateTime @default(now())
+
+  ticket     Ticket @relation(fields: [ticketId], references: [id])
+  assignedBy User   @relation("AssignedBy", fields: [assignedById], references: [id])
+  assignedTo User   @relation("AssignedTo", fields: [assignedToId], references: [id])
+
+  @@index([ticketId])
 }
