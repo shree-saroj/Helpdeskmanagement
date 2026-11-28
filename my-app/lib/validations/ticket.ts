@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const ticketCategorySchema = z.enum([
@@ -17,14 +16,21 @@ export const ticketPrioritySchema = z.enum([
 ]);
 
 export const createTicketSchema = z.object({
-  subject: z.string().trim().min(5, "Subject must be at least 5 characters").max(150),
-  description: z.string().trim().min(10, "Description must be at least 10 characters").max(5000),
+  subject: z
+    .string()
+    .trim()
+    .min(5, "Subject must be at least 5 characters")
+    .max(150),
+  description: z
+    .string()
+    .trim()
+    .min(10, "Description must be at least 10 characters")
+    .max(5000),
   category: ticketCategorySchema,
   priority: ticketPrioritySchema,
 });
 
 export type CreateTicketInput = z.infer<typeof createTicketSchema>;
-
 
 export const ticketStatusSchema = z.enum([
   "OPEN",
@@ -40,4 +46,8 @@ export const ticketListQuerySchema = z.object({
   status: ticketStatusSchema.optional(),
   category: ticketCategorySchema.optional(),
   priority: ticketPrioritySchema.optional(),
+});
+
+export const createCommentSchema = z.object({
+  message: z.string().trim().min(1, "comment cannot be empty").max(3000),
 });
