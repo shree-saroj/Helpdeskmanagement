@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getTickets, TicketFilters } from "../lib/api/tickets";
+import { getTicket, getTickets, TicketFilters } from "../lib/api/tickets";
 
 export const ticketKeys = {
   all: ["tickets"] as const,
@@ -12,4 +12,12 @@ export function useTickets(filters: TicketFilters) {
     queryKey: ticketKeys.list(filters),
     queryFn: () => getTickets(filters),
   });
+}
+
+export function useTicket (id: string) {
+    return useQuery ({
+        queryKey: ["tickets","detail",id],
+        queryFn: () => getTicket(id),
+        enabled: Boolean(id),
+})
 }

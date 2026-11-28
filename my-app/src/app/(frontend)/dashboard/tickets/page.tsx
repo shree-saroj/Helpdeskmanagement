@@ -1,11 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import { TicketFilters } from "../../../../../lib/api/tickets";
 import { useTickets } from "../../../../../hooks/use-ticket";
-
 
 export default function TicketsPage() {
   const [filters, setFilters] = useState<TicketFilters>({
@@ -76,9 +74,7 @@ export default function TicketsPage() {
 
       {isPending && <p>Loading tickets...</p>}
 
-      {isError && (
-        <p className="text-red-600">{error.message}</p>
-      )}
+      {isError && <p className="text-red-600">{error.message}</p>}
 
       {!isPending && !isError && data?.tickets.length === 0 && (
         <p className="rounded-lg border p-8 text-center text-gray-500">
@@ -104,14 +100,22 @@ export default function TicketsPage() {
               <tbody>
                 {data.tickets.map((ticket) => (
                   <tr key={ticket.id} className="border-t">
-                    <td className="p-3 font-medium">
-                      {ticket.ticketNumber}
-                    </td>
+                    <td className="p-3 font-medium">{ticket.ticketNumber}</td>
                     <td className="p-3">{ticket.subject}</td>
-                    <td className="p-3">{ticket.category.replaceAll("_", " ")}</td>
+                    <td className="p-3">
+                      {ticket.category.replaceAll("_", " ")}
+                    </td>
                     <td className="p-3">{ticket.priority}</td>
-                    <td className="p-3">{ticket.status.replaceAll("_", " ")}</td>
+                    <td className="p-3">
+                      {ticket.status.replaceAll("_", " ")}
+                    </td>
                     <td className="p-3">{ticket.createdBy.name}</td>
+                    <Link
+                      href={`/dashboard/tickets/${ticket.id}`}
+                      className="text-blue-600 hover:underline"
+                    >
+                      {ticket.subject}
+                    </Link>
                   </tr>
                 ))}
               </tbody>

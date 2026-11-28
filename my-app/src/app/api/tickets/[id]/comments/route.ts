@@ -1,26 +1,18 @@
-
 import { NextResponse } from "next/server";
 import { getApiUser } from "../../../../../../lib/auth/api-session";
 import { createCommentSchema } from "../../../../../../lib/validations/ticket";
 import { prisma } from "../../../../../../lib/prisma";
 
-
-type RouteContext = {
+export type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-export async function POST(
-  request: Request,
-  { params }: RouteContext
-) {
+export async function POST(request: Request, { params }: RouteContext) {
   try {
     const user = await getApiUser();
 
     if (!user) {
-      return NextResponse.json(
-        { message: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
     const { id } = await params;
@@ -30,7 +22,7 @@ export async function POST(
     if (!parsed.success) {
       return NextResponse.json(
         { message: "Invalid comment", errors: parsed.error.issues },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -42,31 +34,22 @@ export async function POST(
     if (!ticket) {
       return NextResponse.json(
         { message: "Ticket not found" },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
-    if (
-      user.role === "CUSTOMER" &&
-      ticket.createdById !== user.id
-    ) {
-      return NextResponse.json(
-        { message: "Forbidden" },
-        { status: 403 }
-      );
+    if (user.role === "CUSTOMER" && ticket.createdById !== user.id) {
+      return NextResponse.json({ message: "Forbidden" }, { status: 403 });
     }
 
     if (user.role !== "CUSTOMER" && user.role !== "SUPPORT_STAFF") {
-      return NextResponse.json(
-        { message: "Forbidden" },
-        { status: 403 }
-      );
+      return NextResponse.json({ message: "Forbidden" }, { status: 403 });
     }
 
     if (ticket.status === "CLOSED") {
       return NextResponse.json(
         { message: "Cannot comment on a closed ticket" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -93,14 +76,14 @@ export async function POST(
 
     return NextResponse.json(
       { message: "Comment added successfully", comment },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     console.error("Add comment error:", error);
 
     return NextResponse.json(
       { message: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

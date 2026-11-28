@@ -1,6 +1,5 @@
 import { CreateTicketInput } from "../validations/ticket";
 
-
 export type TicketFilters = {
   page?: number;
   limit?: number;
@@ -41,6 +40,11 @@ export type TicketListResponse = {
   };
 };
 
+export type SupportStaff = {
+  id: string;
+  name: string;
+  email: string;
+};
 export async function getTickets(
   filters: TicketFilters,
 ): Promise<TicketListResponse> {
@@ -50,8 +54,8 @@ export async function getTickets(
     if (value !== undefined && value !== "") {
       params.set(key, String(value));
     }
-  });   
-  const response = await fetch(`api/tickets?${params.toString()}`, {
+  });
+  const response = await fetch(`/api/tickets?${params.toString()}`, {
     credentials: "include",
   });
   if (!response.ok) {
@@ -61,21 +65,79 @@ export async function getTickets(
   return response.json();
 }
 
-export async function createTicket(data: CreateTicketInput):Promise<{ticket:Ticket}> {
-    const response = await fetch("/api/tickets",{
-        method: "POST",
-        headers: {
-            "Content-Type":"application/json",
-        },
-        credentials:"include",
-        body: JSON.stringify(data),
-    });
+export async function createTicket(
+  data: CreateTicketInput,
+): Promise<{ ticket: Ticket }> {
+  const response = await fetch("/api/tickets", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
 
-    const result = await response.json();
+  const result = await response.json();
 
-    if(!response.ok){
-        throw new Error(result.message || "Failed to create ticket");
-    }
-    return result;
-    
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to create ticket");
+  }
+  return result;
+}
+
+export async function getStaff(): Promise<{ staff: SupportStaff[] }> {
+  const response = await fetch("/api/staff", {
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch support staff");
+  }
+
+  return response.json();
+}
+
+export async function assignTicket(ticketId: string, assignedToId: string) {
+  const response = await fetch(`/api/tickets/${ticketId}/assign`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ assignedToId }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to assign ticket");
+  }
+
+  return result;
+}
+
+export async function getTicket(id: string) {
+  const response = await fetch(`/api/tickets/${id}`, {
+    credentials: "include",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to fetch ticket");
+  }
+  return result;
+}
+
+export async function addComment(ticketId: string, message: string) {
+  const response = await fetch(`/api/tickets/${ticketId}/comments`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ message }),
+  });
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "failed to add comment");
+  }
+  return result;
 }

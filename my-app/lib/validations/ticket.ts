@@ -51,3 +51,16 @@ export const ticketListQuerySchema = z.object({
 export const createCommentSchema = z.object({
   message: z.string().trim().min(1, "comment cannot be empty").max(3000),
 });
+
+
+export const updateTicketSchema = z.object({
+  status: ticketStatusSchema.optional(),
+  priority: ticketPrioritySchema.optional(),
+}).refine(
+  (data) => data.status !== undefined || data.priority !== undefined,
+  { message: "At least one field must be provided" }
+);
+
+export const assignTicketSchema = z.object({
+  assignedToId: z.string().uuid("Invalid staff ID"),
+});
