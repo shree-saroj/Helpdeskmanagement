@@ -141,3 +141,38 @@ export async function addComment(ticketId: string, message: string) {
   }
   return result;
 }
+
+export async function updateTicket(
+  ticketId: string,
+  data: { status?: string; priority?: string },
+) {
+  const response = await fetch(`/api/tickets/${ticketId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to update ticket");
+  }
+
+  return result;
+}
+
+export async function getDashboardStats() {
+  const response = await fetch("/api/dashboard/stats", {
+    credentials:"include",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to fetch dashboard statistics");
+  }
+
+  return result;
+  
+}

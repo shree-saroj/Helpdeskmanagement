@@ -70,6 +70,29 @@ export default function TicketsPage() {
           <option value="HIGH">High</option>
           <option value="CRITICAL">Critical</option>
         </select>
+        <select
+          value={filters.category ?? ""}
+          onChange={(e) => updateFilter("category", e.target.value)}
+          className="rounded-md border p-2"
+        >
+          <option value="">All Categories</option>
+          <option value="SOFTWARE">Software</option>
+          <option value="HARDWARE">Hardware</option>
+          <option value="BILLING">Billing</option>
+          <option value="TECHNICAL_SUPPORT">Technical Support</option>
+          <option value="OTHERS">Others</option>
+        </select>
+        <select
+          value={filters.category ?? ""}
+          onChange={(e) => updateFilter("category", e.target.value)}
+        >
+          <option value="">All Categories</option>
+          <option value="SOFTWARE">Software</option>
+          <option value="HARDWARE">Hardware</option>
+          <option value="BILLING">Billing</option>
+          <option value="TECHNICAL_SUPPORT">Technical Support</option>
+          <option value="OTHERS">Others</option>
+        </select>
       </div>
 
       {isPending && <p>Loading tickets...</p>}
@@ -110,12 +133,15 @@ export default function TicketsPage() {
                       {ticket.status.replaceAll("_", " ")}
                     </td>
                     <td className="p-3">{ticket.createdBy.name}</td>
-                    <Link
-                      href={`/dashboard/tickets/${ticket.id}`}
-                      className="text-blue-600 hover:underline"
-                    >
-                      {ticket.subject}
-                    </Link>
+                    <td>
+                      {" "}
+                      <Link
+                        href={`/dashboard/tickets/${ticket.id}`}
+                        className="text-blue-600 hover:underline"
+                      >
+                        {ticket.subject}
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
