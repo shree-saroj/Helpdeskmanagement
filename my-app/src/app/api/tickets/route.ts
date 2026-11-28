@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import {  NextResponse } from "next/server";
 import { getApiUser } from "../../../../lib/auth/api-session";
 import { createdTicketUseCase } from "@/application/ticket/create-ticket";
 import { ticketListQuerySchema } from "../../../../lib/validations/ticket";
