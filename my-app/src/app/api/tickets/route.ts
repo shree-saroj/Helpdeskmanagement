@@ -75,7 +75,16 @@ export async function GET(request: Request) {
       );
     }
 
-    const { page, limit, search, status, category, priority } = parsed.data;
+    const {
+      page,
+      limit,
+      search,
+      status,
+      category,
+      priority,
+      fromDate,
+      toDate,
+    } = parsed.data;
 
     const where = {
       ...(user.role === "CUSTOMER" ? { createdById: user.id } : {}),
@@ -88,6 +97,23 @@ export async function GET(request: Request) {
               { subject: { contains: search } },
               { ticketNumber: { contains: search } },
             ],
+          }
+        : {}),
+      ...(fromDate || toDate
+        ? {
+            createdAt: {
+              ...(fromDate
+                ? { gte: new Date(`${fromDate}T00:00:00.000Z`) }
+                : {}),
+              ...(toDate
+                ? {
+                    lt: new Date(
+                      new Date(`${toDate}T00:00:00.000Z`).getTime() +
+                        24 * 60 * 60 * 1000,
+                    ),
+                  }
+                : {}),
+            },
           }
         : {}),
     };

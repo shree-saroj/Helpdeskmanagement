@@ -46,6 +46,8 @@ export const ticketListQuerySchema = z.object({
   status: ticketStatusSchema.optional(),
   category: ticketCategorySchema.optional(),
   priority: ticketPrioritySchema.optional(),
+  fromDate: z.string().optional(),
+  toDate: z.string().optional(),
 });
 
 export const createCommentSchema = z.object({

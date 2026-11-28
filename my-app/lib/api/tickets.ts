@@ -7,6 +7,8 @@ export type TicketFilters = {
   status?: string;
   category?: string;
   priority?: string;
+  fromDate?: string;
+  toDate?: string;
 };
 
 export type Ticket = {
@@ -164,7 +166,7 @@ export async function updateTicket(
 
 export async function getDashboardStats() {
   const response = await fetch("/api/dashboard/stats", {
-    credentials:"include",
+    credentials: "include",
   });
 
   const result = await response.json();
@@ -174,5 +176,4 @@ export async function getDashboardStats() {
   }
 
   return result;
-  
 }
