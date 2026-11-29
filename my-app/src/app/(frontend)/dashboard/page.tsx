@@ -100,12 +100,28 @@ export default function DashboardPage() {
 
   const statItems = dashboardData
     ? [
-        { label: "Total Tickets", value: dashboardData.stats.total, accent: false },
+        {
+          label: "Total Tickets",
+          value: dashboardData.stats.total,
+          accent: false,
+        },
         { label: "Open", value: dashboardData.stats.open, accent: true },
-        { label: "In Progress", value: dashboardData.stats.inProgress, accent: false },
-        { label: "Resolved", value: dashboardData.stats.resolved, accent: false },
+        {
+          label: "In Progress",
+          value: dashboardData.stats.inProgress,
+          accent: false,
+        },
+        {
+          label: "Resolved",
+          value: dashboardData.stats.resolved,
+          accent: false,
+        },
         { label: "Closed", value: dashboardData.stats.closed, accent: false },
-        { label: "High Priority", value: dashboardData.stats.highPriority, accent: true },
+        {
+          label: "High Priority",
+          value: dashboardData.stats.highPriority,
+          accent: true,
+        },
       ]
     : [];
 
@@ -128,14 +144,14 @@ export default function DashboardPage() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/tickets"
+              href="/dashboard/tickets"
               className="rounded-md border border-black/20 bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
             >
               All Tickets
             </Link>
             {user.role === "CUSTOMER" && (
               <Link
-                href="/tickets/new"
+                href="/dashboard/tickets/new"
                 className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
               >
                 + New Ticket
@@ -169,7 +185,8 @@ export default function DashboardPage() {
             </div>
           ) : statsError || !dashboardData ? (
             <div className="mt-3 rounded-lg border border-black/20 bg-blue-500/4 p-4 text-sm text-black">
-              Unable to load ticket statistics right now. Please refresh and try again.
+              Unable to load ticket statistics right now. Please refresh and try
+              again.
             </div>
           ) : (
             <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -206,7 +223,7 @@ export default function DashboardPage() {
               </p>
             </div>
             <Link
-              href="/tickets"
+              href="/dashboard/tickets"
               className="text-xs font-medium text-black underline-offset-4 hover:underline"
             >
               View full list →
@@ -233,7 +250,7 @@ export default function DashboardPage() {
                 </p>
                 {user.role === "CUSTOMER" && (
                   <Link
-                    href="/tickets/new"
+                    href="/dashboard/tickets/new"
                     className="mt-4 rounded-md bg-black px-4 py-2 text-xs font-medium text-white transition hover:bg-black/85"
                   >
                     Create Ticket
@@ -260,7 +277,7 @@ export default function DashboardPage() {
                       >
                         <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-medium text-black/75">
                           <Link
-                            href={`/tickets/${ticket.id}`}
+                            href={`/dashboard/tickets/${ticket.id}`}
                             className="hover:text-black hover:underline"
                           >
                             {ticket.ticketNumber}
@@ -268,7 +285,7 @@ export default function DashboardPage() {
                         </td>
                         <td className="max-w-xs truncate px-4 py-3.5 font-medium text-black">
                           <Link
-                            href={`/tickets/${ticket.id}`}
+                            href={`/dashboard/tickets/${ticket.id}`}
                             className="hover:underline"
                           >
                             {ticket.subject}
@@ -287,7 +304,7 @@ export default function DashboardPage() {
                               month: "short",
                               day: "numeric",
                               year: "numeric",
-                            }
+                            },
                           )}
                         </td>
                       </tr>
