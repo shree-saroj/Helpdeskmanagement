@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const body: unknown = await request.json();
+    const body = await request.json();
 
     const ticket = await createdTicketUseCase(body, user.id);
 

@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateTicket } from "../lib/api/tickets";
+import { ticketKeys } from "./use-ticket";
 
 export function useUpdateTicket() {
   const queryClient = useQueryClient();
@@ -15,7 +16,7 @@ export function useUpdateTicket() {
 
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["tickets", "detail", variables.ticketId],
+        queryKey: ticketKeys.detail(variables.ticketId),
       });
 
       queryClient.invalidateQueries({
