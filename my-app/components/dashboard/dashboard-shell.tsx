@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTicketUIStore } from "../../store/ticket-ui-store";
 import { useLogout } from "../../hooks/use-logout";
+import { Menu, X } from "lucide-react";
 
 type Props = {
   children: React.ReactNode;
@@ -34,21 +35,38 @@ export default function DashboardShell({ children }: Props) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-black/15 bg-white p-5 shadow-lg transition-transform md:bg-blue-500/5 md:shadow-none md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex md:w-64 w-full flex-col justify-between border-r border-black/15 bg-white p-5 shadow-lg transition-transform md:bg-blue-500/5 md:shadow-none md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
-          <div className="mb-10 border-b border-black/10 pb-5">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-black text-xs font-bold text-white">
-                HD
-              </span>
-              <h2 className="text-xl font-semibold tracking-tight text-black">
-                HelpDesk
-              </h2>
+          <div className="mb-10 border-b border-black/10 pb-5 flex justify-between">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-black text-xs font-bold text-white">
+                  HD
+                </span>
+
+                <h2 className="text-xl font-semibold tracking-tight text-black">
+                  HelpDesk
+                </h2>
+              </div>
+              <p className="mt-1.5 text-xs text-black/60">Management System</p>
             </div>
-            <p className="mt-1.5 text-xs text-black/60">Management System</p>
+
+            <div className="">
+              {" "}
+              <button
+                type="button"
+                onClick={() => toggleSidebar()}
+                className="rounded-md border border-black/20 bg-white px-2 py-1 text-xs font-medium text-black transition hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black md:hidden
+              cursor-pointer
+              "
+                aria-label="Open navigation"
+              >
+                <X />{" "}
+              </button>
+            </div>
           </div>
 
           <nav aria-label="Primary navigation" className="space-y-1.5">
@@ -99,10 +117,12 @@ export default function DashboardShell({ children }: Props) {
             <button
               type="button"
               onClick={() => toggleSidebar()}
-              className="rounded-md border border-black/20 bg-white px-3 py-1.5 text-xs font-medium text-black transition hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black md:hidden"
+              className="rounded-md border border-black/20 bg-white px-2 py-1 text-xs font-medium text-black transition hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black md:hidden
+              cursor-pointer
+              "
               aria-label="Open navigation"
             >
-              Menu
+              <Menu />{" "}
             </button>
 
             <h1 className="text-sm font-semibold tracking-tight text-black sm:text-base">
