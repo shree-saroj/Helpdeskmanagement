@@ -14,11 +14,10 @@ RUN npm ci
 
 
 # Stage 2: Build Next.js application
-FROM node:22-bookworm-slim AS builder
+FROM deps AS builder
 
 WORKDIR /app
 
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # Build-time placeholders. No real database connection is made here.

@@ -249,6 +249,20 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Run with Docker Compose
+
+From `my-app`, copy `.env.example` to `.env` and set private values for
+`DATABASE_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `JWT_SECRET`. Then build and
+start the application and its MySQL database. If host port `3307` is already
+in use, change `MYSQL_PORT` in `.env`:
+
+
+docker compose up --build
+
+
+Open [http://localhost:3000](http://localhost:3000). Compose applies pending
+Prisma migrations before starting the application.
+
 ## Demo Credentials
 
 **Support Staff**
